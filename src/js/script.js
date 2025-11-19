@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('download-form');
     const modal = document.getElementById('success-modal');
     const closeBtn = document.querySelector('.close');
-    const directDownloadBtn = document.getElementById('direct-download');
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalBtnText = submitBtn.textContent;
     
@@ -10,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     async function submitForm(formData) {
         try {
             // Substitua esta URL pela URL real do seu API Gateway após a implantação
-            const apiUrl = 'https://lzdi5zpsi4.execute-api.us-east-1.amazonaws.com/prod/subscribe';
+            const apiUrl = 'https://7ql0lk60o4.execute-api.us-east-2.amazonaws.com/prod/subscribe';
             
             const response = await fetch(apiUrl, {
                 method: 'POST',
@@ -57,28 +56,21 @@ document.addEventListener('DOMContentLoaded', function() {
             email: document.getElementById('email').value,
             company: document.getElementById('company').value,
             position: document.getElementById('position').value,
+            event: 'Hydro Tech Day 2026',
             timestamp: new Date().toISOString()
         };
         
         try {
             const result = await submitForm(formData);
             
-            if (result && result.downloadUrl) {
-                // Configurar o link de download direto com a URL assinada
-                directDownloadBtn.href = result.downloadUrl;
-                
+            if (result) {
                 // Mostrar modal de sucesso
                 modal.style.display = 'block';
-                
-                // Iniciar download automático após 1 segundo
-                setTimeout(() => {
-                    window.location.href = result.downloadUrl;
-                }, 1000);
                 
                 // Limpar o formulário
                 form.reset();
             } else {
-                throw new Error('URL de download não recebida');
+                throw new Error('Erro ao processar cadastro');
             }
         } catch (error) {
             console.error('Erro:', error);
@@ -88,7 +80,6 @@ document.addEventListener('DOMContentLoaded', function() {
             setLoadingState(false);
         }
     });
-    
     
     // Fechar modal quando clicar no X
     closeBtn.addEventListener('click', function() {

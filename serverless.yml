@@ -1,11 +1,11 @@
-service: ebook-landing-page
+service: lp-hydro-tech-day
 
 frameworkVersion: '3'
 
 provider:
   name: aws
   runtime: nodejs16.x
-  region: ${opt:region, 'us-east-1'}
+  region: ${opt:region, 'us-east-2'}
   stage: ${opt:stage, 'dev'}
   environment:
     TABLE_NAME: ${self:custom.stackName}-subscribers-${self:provider.stage}
@@ -13,6 +13,7 @@ provider:
     DOMAIN_NAME: ${param:domainName, 'ebook.exemplo.com'}
     EBOOK_BUCKET: ${self:custom.stackName}-ebooks-${self:provider.stage}
     EBOOK_KEY: assets/dummy.pdf
+    SES_REGION: us-east-1
   iam:
     role:
       statements:
