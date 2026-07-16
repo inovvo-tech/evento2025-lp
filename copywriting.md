@@ -1,28 +1,50 @@
-# Hydro Tech Day 2026
+# Hydro Tech Day 2027 — Save the Date
 
-Frase de destaque: Hidrologia, tecnologia e o futuro dos dados ambientais - juntos em um só evento.
+## Headline
 
-Quem vive o dia a dia da hidrologia e do monitoramento ambiental sabe: a tecnologia ainda está muito aquém do que o setor precisa.
-Planilhas manuais, dados inconsistentes, sistemas desconectados e processos que demoram mais do que deveriam.
+**O maior evento de tecnologia para hidrologia do Brasil está de volta.**
 
-Mas isso está mudando.
-E o Hydro Tech Day nasce exatamente para acelerar essa virada.
+## Subheadline
 
-## Por que este evento é diferente
+19 de março de 2027 · Florianópolis / SC
 
-O Hydro Tech Day é o primeiro evento do Brasil totalmente dedicado à transformação tecnológica na hidrologia.
-Um encontro intenso para discutir como a IA, a automação e a análise em tempo real estão redefinindo o setor - e como você pode se apropriar dessas tecnologias agora mesmo.
+## Sobre o evento
 
-Prepare-se para um encontro de alto nível com quem lidera essa mudança:
-profissionais, empresas, prestadores de serviço, instituições públicas e especialistas que acreditam que o futuro da gestão hídrica é digital.
+Em 2026, o Hidro Tech Day reuniu 80 profissionais em uma tarde intensa sobre IA, automação e o futuro dos dados ambientais. Ingressos esgotados, conversas que seguiram noite adentro e uma certeza: o setor de hidrologia quer — e precisa — de mais.
 
-## O que você vai encontrar
+Em 2027, voltamos com tudo.
+Novo local, nova programação, novos painéis, mais temas e a mesma essência: um evento técnico e focado para quem trabalha com hidrologia na prática.
 
-✅ Painel com a ANA (Agência Nacional de Águas e Saneamento Básico) trazendo perspectivas e novidades regulatórias
-✅ Tendências em IA e dados ambientais: do campo à tomada de decisão
-✅ Casos reais de automação e eficiência com resultados comprovados
-✅ Discussões técnicas e estratégicas sobre conformidade, produtividade e segurança de dados
-✅ Networking de verdade, com quem vive e transforma o setor todos os dias
+## O que foi 2026
+
+O setor de hidrologia está entrando em um ciclo de modernização inevitável: IA, automação, dados em tempo real e conformidade digital já estão mudando como monitoramos, analisamos e decidimos.
+
+Empresas que querem liderar esse movimento precisam estar no centro da conversa. E o Hydro Tech Day é exatamente este ponto de encontro.
+
+### Primeira edição em números
+
+- SOLD OUT — 67 ingressos vendidos
+- 80 participantes no total
+- 8 palestrantes de referência no setor
+
+### Quem esteve no palco
+
+- **ANA** — Leny Simone (COSET)
+- **COPEL** — Douglas Paulek
+- **Engie** — Igor Braga
+- **Eletrisa** — Nuno Cardoso
+- **Celesc** — Leonardo Marostica
+- **CNS CEEE** — Vinicius Quadros de Oliveira
+- **Executivo Tecnologia** — Evandro Pires
+- **Clean** — André Caramelo
+
+## O que esperar de 2027
+
+- Programação ampliada
+- Novos painéis e temas
+- Mais espaço para networking
+- Local renovado em Florianópolis / SC
+- Conteúdo técnico de alto nível para quem toma decisão no setor hídrico
 
 ## Para quem é
 
@@ -30,29 +52,29 @@ profissionais, empresas, prestadores de serviço, instituições públicas e esp
 - Prestadores de serviço e consultorias
 - Concessionárias de energia e saneamento
 - Órgãos públicos e reguladores
-- Profissionais e especialistas do setor hídrico e ambiental
+- Profissionais e especialistas do setor hídrico
 
-Se você busca reduzir custos, ganhar agilidade e usar tecnologia para entregar mais valor, o Hydro Tech Day é o lugar certo.
+## CTA — Lista de espera
+
+**Garanta sua vaga antes de todo mundo.**
+
+Entre na lista de espera e receba em primeira mão:
+- Data de abertura das inscrições
+- Programação oficial
+- Condições exclusivas para quem entrar primeiro
+
+As vagas são limitadas — em 2026, esgotaram antes do prazo.
+
+[Entrar na lista de espera]
+
+## Dados do evento
+
+- 📅 19 de março de 2027
+- 📍 Florianópolis / SC
+- Local a confirmar
 
 ## Realização
 
-O evento é uma iniciativa da Inovvo Tech, spinoff da Inovvo Consultoria - referência há mais de 13 anos em hidrologia, energia e meio ambiente.
-
-## Data e local
-
-Primeiro trimestre de 2026
-📍 Florianópolis / SC
-Garanta seu acesso antecipado
-
-O pré-cadastro garante:
-✅ Acesso antecipado à data e programação oficial
-✅ Condições exclusivas de inscrição
-✅ Vagas limitadas para o público técnico
-
-[Quero ser avisado em primeira mão] 🔗 (botão principal de call-to-action)
-
-## Rodapé
-
-Hydro Tech Day 2026 - Realização: Inovvo Tech
+Hydro Tech Day 2027 — Realização: Inovvo Tech
 Transformando dados ambientais em inteligência aplicada.
-www.inovvotech.com.br￼
+www.inovvotech.com.br

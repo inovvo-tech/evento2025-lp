@@ -1,4 +1,4 @@
-// Página estática - sem necessidade de JavaScript complexo
+// Hydro Tech Day 2027 - Landing Page
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('Hydro Tech Day 2026 - Landing Page carregada');
+    console.log('Hydro Tech Day 2027 - Save the Date');
 });

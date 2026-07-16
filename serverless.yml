@@ -4,15 +4,13 @@ frameworkVersion: '3'
 
 provider:
   name: aws
-  runtime: nodejs16.x
+  runtime: nodejs18.x
   region: ${opt:region, 'us-east-2'}
   stage: ${opt:stage, 'dev'}
   environment:
     TABLE_NAME: ${self:custom.stackName}-subscribers-${self:provider.stage}
     NOTIFICATION_EMAIL: ${param:emailNotification, 'seu-email@exemplo.com'}
-    DOMAIN_NAME: ${param:domainName, 'ebook.exemplo.com'}
-    EBOOK_BUCKET: ${self:custom.stackName}-ebooks-${self:provider.stage}
-    EBOOK_KEY: assets/dummy.pdf
+    DOMAIN_NAME: ${param:domainName, 'hydrotechday.com.br'}
     SES_REGION: us-east-1
   iam:
     role:
@@ -26,14 +24,10 @@ provider:
             - ses:SendEmail
             - ses:SendRawEmail
           Resource: '*'
-        - Effect: Allow
-          Action:
-            - s3:GetObject
-          Resource: !Sub "arn:aws:s3:::${self:custom.stackName}-ebooks-${self:provider.stage}/*"
 
 custom:
-  stackName: ${param:stackName, 'ebook-landing-page'}
-  s3Bucket: ${param:domainName, 'ebook.exemplo.com'}
+  stackName: ${param:stackName, 'hydro-tech-day'}
+  s3Bucket: ${param:domainName, 'hydrotechday.com.br'}
   certificateArn: ${param:certificateArn, ''}
 
 functions:
@@ -76,21 +70,6 @@ resources:
               Principal: '*'
               Action: 's3:GetObject'
               Resource: !Sub "arn:aws:s3:::${WebsiteBucket}/*"
-              
-    # S3 Bucket privado para armazenar o e-book
-    EbookBucket:
-      Type: AWS::S3::Bucket
-      Properties:
-        BucketName: ${self:custom.stackName}-ebooks-${self:provider.stage}
-        AccessControl: Private
-        PublicAccessBlockConfiguration:
-          BlockPublicAcls: true
-          BlockPublicPolicy: true
-          IgnorePublicAcls: true
-          RestrictPublicBuckets: true
-        Tags:
-          - Key: Name
-            Value: ${self:custom.stackName}-ebooks-bucket-${self:provider.stage}
 
     # CloudFront Distribution
     CloudFrontDistribution:
@@ -124,7 +103,7 @@ resources:
           Aliases:
             - ${self:custom.s3Bucket}
 
-    # DynamoDB Table para armazenar inscrições
+    # DynamoDB Table para armazenar inscrições da lista de espera
     SubscribersTable:
       Type: AWS::DynamoDB::Table
       Properties:

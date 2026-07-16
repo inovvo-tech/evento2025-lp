@@ -1,18 +1,15 @@
 /**
- * Lambda function para processar inscrições de e-book
+ * Lambda function para processar inscrições na lista de espera
+ * Hydro Tech Day 2027
  * 
- * Este Lambda é acionado pelo API Gateway quando um usuário se inscreve
- * para baixar o e-book. Ele salva os dados no DynamoDB, envia uma
- * notificação por email para o administrador, e retorna um link assinado
- * para download imediato do e-book.
+ * Salva os dados no DynamoDB e envia notificação por email ao admin.
  */
 
 exports.handler = async (event) => {
   try {
-    // Parse request body
     const body = JSON.parse(event.body);
-    const { name, email, company, position, timestamp } = body;
-    
+    const { name, email, company, position, source, timestamp } = body;
+
     // Validate required fields
     if (!name || !email || !company || !position) {
       return {
@@ -21,16 +18,14 @@ exports.handler = async (event) => {
           'Access-Control-Allow-Origin': '*',
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ message: 'Missing required fields' })
+        body: JSON.stringify({ message: 'Todos os campos são obrigatórios' })
       };
     }
-    
-    // Inicializar AWS SDK
+
     const AWS = require('aws-sdk');
     const dynamoDB = new AWS.DynamoDB.DocumentClient({ region: process.env.AWS_REGION });
     const ses = new AWS.SES({ region: process.env.SES_REGION || 'us-east-1' });
-    const s3 = new AWS.S3({ region: process.env.AWS_REGION });
-    
+
     // Save to DynamoDB
     await dynamoDB.put({
       TableName: process.env.TABLE_NAME,
@@ -39,11 +34,12 @@ exports.handler = async (event) => {
         name,
         company,
         position,
+        source: source || 'waitlist-2027',
         timestamp: timestamp || new Date().toISOString()
       }
     }).promise();
-    
-    // Send notification email only to admin
+
+    // Send notification email to admin
     await ses.sendEmail({
       Source: 'no-reply@' + process.env.DOMAIN_NAME,
       Destination: {
@@ -51,23 +47,23 @@ exports.handler = async (event) => {
       },
       Message: {
         Subject: {
-          Data: 'Nova inscrição - Hydro Tech Day 2026'
+          Data: 'Nova inscrição - Lista de Espera Hydro Tech Day 2027'
         },
         Body: {
           Text: {
-            Data: `Nova inscrição para o Hydro Tech Day 2026
-            
-            Nome: ${name}
-            Email: ${email}
-            Empresa: ${company}
-            Cargo: ${position}
-            Data/Hora: ${timestamp || new Date().toISOString()}`
+            Data: `Nova inscrição na lista de espera - Hydro Tech Day 2027
+
+Nome: ${name}
+Email: ${email}
+Empresa: ${company}
+Cargo: ${position}
+Origem: ${source || 'waitlist-2027'}
+Data/Hora: ${timestamp || new Date().toISOString()}`
           }
         }
       }
     }).promise();
-    
-    // Return success response
+
     return {
       statusCode: 200,
       headers: {
@@ -86,7 +82,7 @@ exports.handler = async (event) => {
         'Access-Control-Allow-Origin': '*',
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ message: 'Internal server error' })
+      body: JSON.stringify({ message: 'Erro interno. Tente novamente.' })
     };
   }
 };

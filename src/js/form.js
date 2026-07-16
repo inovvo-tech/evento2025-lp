@@ -1,67 +1,53 @@
 /**
- * Script para gerenciar o formulário de inscrição e download do e-book
+ * Script para gerenciar o formulário de lista de espera - Hydro Tech Day 2027
  */
 
 document.addEventListener('DOMContentLoaded', function() {
-  const form = document.getElementById('subscription-form');
-  const formContainer = document.getElementById('form-container');
-  const successMessage = document.getElementById('success-message');
-  const downloadButton = document.getElementById('download-button');
-  const loadingIndicator = document.getElementById('loading-indicator');
-  
-  // API endpoint - será substituído pelo script de deploy
-  const API_ENDPOINT = '{{API_ENDPOINT}}';
-  
-  form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    // Mostrar indicador de carregamento
-    loadingIndicator.style.display = 'block';
-    
-    // Coletar dados do formulário
-    const formData = {
-      name: document.getElementById('name').value,
-      email: document.getElementById('email').value,
-      company: document.getElementById('company').value,
-      position: document.getElementById('position').value,
-      timestamp: new Date().toISOString()
-    };
-    
-    try {
-      // Enviar dados para a API
-      const response = await fetch(API_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      });
-      
-      const data = await response.json();
-      
-      // Esconder indicador de carregamento
-      loadingIndicator.style.display = 'none';
-      
-      if (response.ok) {
-        // Mostrar mensagem de sucesso
-        formContainer.style.display = 'none';
-        successMessage.style.display = 'block';
-        
-        // Configurar botão de download com a URL assinada
-        downloadButton.href = data.downloadUrl;
-        downloadButton.style.display = 'inline-block';
-        
-        // Iniciar download automático após 1 segundo
-        setTimeout(() => {
-          window.location.href = data.downloadUrl;
-        }, 1000);
-      } else {
-        alert('Erro: ' + data.message);
-      }
-    } catch (error) {
-      console.error('Erro ao enviar formulário:', error);
-      loadingIndicator.style.display = 'none';
-      alert('Ocorreu um erro ao processar sua solicitação. Por favor, tente novamente.');
-    }
-  });
+    const form = document.getElementById('waitlist-form');
+    const successMessage = document.getElementById('success-message');
+
+    // API endpoint - será substituído pelo script de deploy
+    const API_ENDPOINT = 'https://7ql0lk60o4.execute-api.us-east-2.amazonaws.com/prod/subscribe';
+
+    if (!form) return;
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector('.cta-btn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+        submitBtn.disabled = true;
+
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            company: document.getElementById('company').value,
+            position: document.getElementById('position').value,
+            source: 'waitlist-2027',
+            timestamp: new Date().toISOString()
+        };
+
+        try {
+            const response = await fetch(API_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            if (response.ok) {
+                form.style.display = 'none';
+                successMessage.style.display = 'block';
+            } else {
+                throw new Error('Erro no servidor');
+            }
+        } catch (error) {
+            console.error('Erro ao enviar formulário:', error);
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            alert('Ocorreu um erro ao processar sua solicitação. Por favor, tente novamente.');
+        }
+    });
 });
