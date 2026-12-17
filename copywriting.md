@@ -1,4 +1,4 @@
-# Hydro Tech Day 2027 — Save the Date
+# Hidro Tech Day 2027 — Save the Date
 
 ## Headline
 
@@ -19,7 +19,7 @@ Novo local, nova programação, novos painéis, mais temas e a mesma essência: 
 
 O setor de hidrologia está entrando em um ciclo de modernização inevitável: IA, automação, dados em tempo real e conformidade digital já estão mudando como monitoramos, analisamos e decidimos.
 
-Empresas que querem liderar esse movimento precisam estar no centro da conversa. E o Hydro Tech Day é exatamente este ponto de encontro.
+Empresas que querem liderar esse movimento precisam estar no centro da conversa. E o Hidro Tech Day é exatamente este ponto de encontro.
 
 ### Primeira edição em números
 
@@ -75,6 +75,6 @@ As vagas são limitadas — em 2026, esgotaram antes do prazo.
 
 ## Realização
 
-Hydro Tech Day 2027 — Realização: Inovvo Tech
+Hidro Tech Day 2027 — Realização: Inovvo Tech
 Transformando dados ambientais em inteligência aplicada.
 www.inovvotech.com.br

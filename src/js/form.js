@@ -1,5 +1,5 @@
 /**
- * Script para gerenciar o formulário de lista de espera - Hydro Tech Day 2027
+ * Script para gerenciar o formulário de lista de espera - Hidro Tech Day 2027
  */
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // API endpoint - será substituído pelo script de deploy
     const API_ENDPOINT = 'https://7ql0lk60o4.execute-api.us-east-2.amazonaws.com/prod/subscribe';
+
+    // URL de compra de ingresso no Sympla
+    const SYMPLA_URL = 'https://www.sympla.com.br/evento/hidro-tech-day-2027/3604810';
 
     if (!form) return;
 
@@ -24,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
             email: document.getElementById('email').value,
             company: document.getElementById('company').value,
             position: document.getElementById('position').value,
-            source: 'waitlist-2027',
+            source: 'inscricao-2027',
             timestamp: new Date().toISOString()
         };
 
@@ -40,6 +43,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (response.ok) {
                 form.style.display = 'none';
                 successMessage.style.display = 'block';
+                // Redireciona para a compra do ingresso no Sympla
+                window.location.href = SYMPLA_URL;
             } else {
                 throw new Error('Erro no servidor');
             }

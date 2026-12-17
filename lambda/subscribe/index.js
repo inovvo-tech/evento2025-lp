@@ -1,6 +1,6 @@
 /**
  * Lambda function para processar inscrições na lista de espera
- * Hydro Tech Day 2027
+ * Hidro Tech Day 2027
  * 
  * Salva os dados no DynamoDB e envia notificação por email ao admin.
  */
@@ -47,11 +47,11 @@ exports.handler = async (event) => {
       },
       Message: {
         Subject: {
-          Data: 'Nova inscrição - Lista de Espera Hydro Tech Day 2027'
+          Data: 'Nova inscrição - Lista de Espera Hidro Tech Day 2027'
         },
         Body: {
           Text: {
-            Data: `Nova inscrição na lista de espera - Hydro Tech Day 2027
+            Data: `Nova inscrição na lista de espera - Hidro Tech Day 2027
 
 Nome: ${name}
 Email: ${email}

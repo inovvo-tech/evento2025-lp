@@ -1,4 +1,4 @@
-// Hydro Tech Day 2027 - Landing Page
+// Hidro Tech Day 2027 - Landing Page
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('Hydro Tech Day 2027 - Save the Date');
+    console.log('Hidro Tech Day 2027 - Save the Date');
 });

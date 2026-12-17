@@ -399,6 +399,12 @@ h1 {
     font-weight: 600;
 }
 
+.sponsors-group + .sponsors-group {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid #e8eef3;
+}
+
 .sponsors-logos {
     display: flex;
     justify-content: center;
@@ -416,6 +422,11 @@ h1 {
 
 .sponsors-logos img:hover {
     transform: scale(1.05);
+}
+
+.sponsors-group--patrocinadores .sponsors-logos img {
+    max-height: 120px;
+    max-width: 220px;
 }
 
 /* Footer */
