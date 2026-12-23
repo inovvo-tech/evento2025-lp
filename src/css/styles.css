@@ -126,6 +126,7 @@ h1 {
 }
 
 /* Sections */
+.schedule,
 .edition-2026,
 .speakers-2026,
 .whats-next,
@@ -133,6 +134,7 @@ h1 {
     margin-bottom: 40px;
 }
 
+.schedule h3,
 .edition-2026 h3,
 .speakers-2026 h3,
 .whats-next h3,
@@ -148,6 +150,47 @@ h1 {
     font-size: 1rem;
     color: var(--text-medium);
     margin-bottom: 12px;
+}
+
+/* Programação */
+.schedule h4 {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 25px 0 5px;
+}
+
+.schedule-list {
+    list-style: none;
+}
+
+.schedule-list li {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8eef3;
+}
+
+.schedule-time {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.schedule-title {
+    color: var(--text-dark);
+}
+
+.schedule-speaker {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.schedule-role {
+    font-size: 0.9rem;
+    color: var(--text-light);
 }
 
 /* Stats grid */
