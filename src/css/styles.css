@@ -126,6 +126,7 @@ h1 {
 }
 
 /* Sections */
+.schedule,
 .edition-2026,
 .speakers-2026,
 .whats-next,
@@ -133,6 +134,7 @@ h1 {
     margin-bottom: 40px;
 }
 
+.schedule h3,
 .edition-2026 h3,
 .speakers-2026 h3,
 .whats-next h3,
@@ -148,6 +150,47 @@ h1 {
     font-size: 1rem;
     color: var(--text-medium);
     margin-bottom: 12px;
+}
+
+/* Programação */
+.schedule h4 {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 25px 0 5px;
+}
+
+.schedule-list {
+    list-style: none;
+}
+
+.schedule-list li {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8eef3;
+}
+
+.schedule-time {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.schedule-title {
+    color: var(--text-dark);
+}
+
+.schedule-speaker {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.schedule-role {
+    font-size: 0.9rem;
+    color: var(--text-light);
 }
 
 /* Stats grid */
@@ -295,26 +338,6 @@ h1 {
     font-size: 0.8rem;
 }
 
-/* Form */
-.form-group {
-    margin-bottom: 14px;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: border-color 0.3s;
-}
-
-.form-group input:focus {
-    outline: none;
-    border-color: var(--secondary);
-    box-shadow: 0 0 0 3px rgba(54, 67, 172, 0.1);
-}
-
 .cta-btn {
     display: flex;
     align-items: center;
@@ -351,29 +374,6 @@ h1 {
     font-size: 0.85rem;
     color: var(--text-light);
     font-style: italic;
-}
-
-/* Success message */
-#success-message {
-    text-align: center;
-    padding: 20px 0;
-}
-
-.success-icon {
-    font-size: 3rem;
-    color: #27ae60;
-    margin-bottom: 15px;
-}
-
-#success-message h4 {
-    font-size: 1.3rem;
-    color: var(--primary);
-    margin-bottom: 10px;
-}
-
-#success-message p {
-    color: var(--text-medium);
-    font-size: 0.95rem;
 }
 
 /* Sponsors Section */
