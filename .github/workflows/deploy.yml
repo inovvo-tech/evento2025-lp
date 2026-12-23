@@ -5,6 +5,14 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Deploy
@@ -26,10 +34,10 @@ jobs:
           cd lambda/subscribe && npm install && cd ../..
 
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v1
+        uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          role-session-name: github-deploy-${{ github.run_id }}
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Deploy with Serverless Framework
@@ -48,10 +56,6 @@ jobs:
       - name: Deploy static assets
         run: |
           aws s3 sync src/ s3://${{ secrets.STACK_NAME }}-website-${{ secrets.STAGE }}/ --delete --exclude 'assets/dummy.pdf'
-
-      - name: Deploy e-book to private bucket
-        run: |
-          aws s3 cp src/assets/dummy.pdf s3://${{ secrets.STACK_NAME }}-ebooks-${{ secrets.STAGE }}/assets/
 
       - name: Invalidate CloudFront cache
         run: |

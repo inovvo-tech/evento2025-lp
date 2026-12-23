@@ -1,0 +1,130 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Role assumida pelo GitHub Actions via OIDC para deploy da landing page (sem access keys)
+
+Parameters:
+  GitHubOrg:
+    Type: String
+    Default: inovvo-tech
+  GitHubRepo:
+    Type: String
+    Default: evento2025-lp
+  GitHubBranch:
+    Type: String
+    Default: main
+  ServiceName:
+    Type: String
+    Default: lp-hydro-tech-day
+    Description: Valor de "service" no serverless.yml
+  StackName:
+    Type: String
+    Default: lp-hydro-tech-day
+    Description: Parametro stackName (prefixo dos buckets)
+  CreateOidcProvider:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+    Description: Use 'false' se a conta ja possui o provider token.actions.githubusercontent.com
+
+Conditions:
+  CreateProvider: !Equals [!Ref CreateOidcProvider, 'true']
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      ThumbprintList:
+        - 6938fd4d98bab03faadb97b34396831e3780aea1
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub ${ServiceName}-github-deploy
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubOrg}/${GitHubRepo}:ref:refs/heads/${GitHubBranch}
+      Policies:
+        - PolicyName: serverless-deploy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: CloudFormation
+                Effect: Allow
+                Action: cloudformation:*
+                Resource: !Sub arn:aws:cloudformation:*:${AWS::AccountId}:stack/${ServiceName}-*/*
+              - Sid: CloudFormationRead
+                Effect: Allow
+                Action:
+                  - cloudformation:ValidateTemplate
+                  - cloudformation:ListStacks
+                Resource: '*'
+              - Sid: Buckets
+                Effect: Allow
+                Action: s3:*
+                Resource:
+                  - !Sub arn:aws:s3:::${ServiceName}-*
+                  - !Sub arn:aws:s3:::${ServiceName}-*/*
+                  - !Sub arn:aws:s3:::${StackName}-*
+                  - !Sub arn:aws:s3:::${StackName}-*/*
+              - Sid: Lambda
+                Effect: Allow
+                Action: lambda:*
+                Resource: !Sub arn:aws:lambda:*:${AWS::AccountId}:function:${ServiceName}-*
+              - Sid: ApiGateway
+                Effect: Allow
+                Action: apigateway:*
+                Resource: arn:aws:apigateway:*::/*
+              - Sid: DynamoDB
+                Effect: Allow
+                Action: dynamodb:*
+                Resource: !Sub arn:aws:dynamodb:*:${AWS::AccountId}:table/${StackName}-*
+              - Sid: Logs
+                Effect: Allow
+                Action: logs:*
+                Resource: !Sub arn:aws:logs:*:${AWS::AccountId}:log-group:/aws/lambda/${ServiceName}-*
+              - Sid: LogsDescribe
+                Effect: Allow
+                Action: logs:DescribeLogGroups
+                Resource: '*'
+              - Sid: CloudFront
+                Effect: Allow
+                Action:
+                  - cloudfront:*Distribution*
+                  - cloudfront:ListDistributions
+                  - cloudfront:*Invalidation*
+                  - cloudfront:TagResource
+                  - cloudfront:UntagResource
+                  - cloudfront:ListTagsForResource
+                Resource: '*'
+              - Sid: LambdaExecutionRole
+                Effect: Allow
+                Action:
+                  - iam:CreateRole
+                  - iam:DeleteRole
+                  - iam:GetRole
+                  - iam:PassRole
+                  - iam:PutRolePolicy
+                  - iam:DeleteRolePolicy
+                  - iam:GetRolePolicy
+                  - iam:AttachRolePolicy
+                  - iam:DetachRolePolicy
+                  - iam:TagRole
+                  - iam:UntagRole
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/${ServiceName}-*
+
+Outputs:
+  RoleArn:
+    Description: Salve como secret AWS_ROLE_ARN no GitHub
+    Value: !GetAtt DeployRole.Arn
