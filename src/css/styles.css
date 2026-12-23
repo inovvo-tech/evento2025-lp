@@ -338,26 +338,6 @@ h1 {
     font-size: 0.8rem;
 }
 
-/* Form */
-.form-group {
-    margin-bottom: 14px;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: border-color 0.3s;
-}
-
-.form-group input:focus {
-    outline: none;
-    border-color: var(--secondary);
-    box-shadow: 0 0 0 3px rgba(54, 67, 172, 0.1);
-}
-
 .cta-btn {
     display: flex;
     align-items: center;
@@ -394,29 +374,6 @@ h1 {
     font-size: 0.85rem;
     color: var(--text-light);
     font-style: italic;
-}
-
-/* Success message */
-#success-message {
-    text-align: center;
-    padding: 20px 0;
-}
-
-.success-icon {
-    font-size: 3rem;
-    color: #27ae60;
-    margin-bottom: 15px;
-}
-
-#success-message h4 {
-    font-size: 1.3rem;
-    color: var(--primary);
-    margin-bottom: 10px;
-}
-
-#success-message p {
-    color: var(--text-medium);
-    font-size: 0.95rem;
 }
 
 /* Sponsors Section */
